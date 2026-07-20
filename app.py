@@ -224,6 +224,11 @@ def index():
     return render_template("index.html")
 
 
+@app.get("/health")
+def health():
+    return jsonify({"status": "ok"})
+
+
 @app.post("/api/analyze")
 def analyze_resume():
     if "resume" not in request.files:

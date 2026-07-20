@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="AI Resume Analyzer home">
+        <span>AI</span>
+        Resume Analyzer
+      </a>
+      <nav aria-label="project sections">
+        <a href="#results">Report</a>
+        <a href="#howItWorks">How it works</a>
+      </nav>
+    </header>
+
+    <main class="shell">
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">PDF resume review</p>
+          <h1>AI Resume Analyzer</h1>
+          <p class="intro">
+            Upload a resume to extract text, review strengths and gaps, generate a sharper summary,
+            and estimate ATS readiness.
+          </p>
+
+          <div class="pipeline" aria-label="analysis pipeline">
+            <span><b>1</b> PDF text extraction</span>
+            <span><b>2</b> Prompted AI review</span>
+            <span><b>3</b> ATS action plan</span>
+          </div>
+        </div>
+
+        <div class="upload-panel">
+          <div class="resume-visual" aria-hidden="true">
+            <div class="resume-top"></div>
+            <div class="resume-line wide"></div>
+            <div class="resume-line"></div>
+            <div class="resume-line short"></div>
+            <div class="resume-columns">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="resume-line wide"></div>
+            <div class="resume-line"></div>
+          </div>
+
+          <form id="uploadForm" class="uploader">
+            <label class="drop-zone" for="resumeInput">
+              <span class="file-icon">PDF</span>
+              <span id="fileLabel">Choose or drop a PDF resume</span>
+              <input id="resumeInput" type="file" name="resume" accept="application/pdf" />
+            </label>
+            <button id="analyzeButton" type="submit">Analyze Resume</button>
+          </form>
+        </div>
+
+        <div id="status" class="status" role="status"></div>
+      </section>
+
+      <section id="results" class="results hidden" aria-live="polite">
+        <div class="score-block">
+          <div class="score-ring" id="scoreRing">
+            <span id="atsScore">0</span>
+            <small>ATS</small>
+          </div>
+          <div>
+            <p class="eyebrow" id="analysisSource">Analysis</p>
+            <h2>Resume readiness snapshot</h2>
+            <p id="scoreCopy" class="muted"></p>
+            <div class="score-bar" aria-hidden="true">
+              <span id="scoreBar"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="score-metrics">
+          <div>
+            <span id="strengthCount">0</span>
+            <small>Strengths found</small>
+          </div>
+          <div class="warning-metric">
+            <span id="weaknessCount">0</span>
+            <small>Weaknesses to fix</small>
+          </div>
+          <div>
+            <span id="skillCount">0</span>
+            <small>Skill gaps</small>
+          </div>
+        </div>
+
+        <div class="grid">
+          <article class="card strengths-card">
+            <p class="card-label">What is working</p>
+            <h3>Strengths</h3>
+            <ul id="strengths"></ul>
+          </article>
+          <article class="card weakness-card">
+            <p class="card-label">Fix first</p>
+            <h3>Priority Weaknesses</h3>
+            <ul id="weaknesses"></ul>
+          </article>
+          <article class="card">
+            <p class="card-label">ATS keywords</p>
+            <h3>Missing Skills</h3>
+            <div id="missingSkills" class="chips"></div>
+          </article>
+          <article class="card summary-card">
+            <p class="card-label">Generated rewrite</p>
+            <h3>Improved Summary</h3>
+            <p id="summary"></p>
+          </article>
+        </div>
+
+        <details>
+          <summary>Extracted text preview</summary>
+          <p id="preview"></p>
+        </details>
+      </section>
+
+      <section class="how-it-works" id="howItWorks">
+        <div>
+          <p class="eyebrow">Interview-ready architecture</p>
+          <h2>How the analyzer works</h2>
+        </div>
+        <div class="steps">
+          <article>
+            <span>01</span>
+            <h3>Extract</h3>
+            <p>Reads the uploaded PDF and normalizes resume text for analysis.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Analyze</h3>
+            <p>Uses a strict JSON prompt with an OpenAI path and a local fallback path.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Improve</h3>
+            <p>Returns strengths, weaknesses, missing skills, summary rewrite, and ATS score.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
